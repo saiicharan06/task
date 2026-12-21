@@ -1,3 +1,4 @@
+```groovy
 pipeline {
 
     agent any
@@ -22,18 +23,21 @@ pipeline {
                     docker rm -f con || true
 
                     docker run -d \
-                    --name con \
-                    -p 80:80 \
-                    image:latest
+                        --name con \
+                        -p 80:80 \
+                        image:latest
                 '''
             }
         }
 
         stage('Verify Website') {
             steps {
-                sh 'sleep 5'
-                sh 'curl -f http://localhost'
+                sh '''
+                    sleep 5
+                    curl -f http://localhost
+                '''
             }
         }
 
     }
+}
